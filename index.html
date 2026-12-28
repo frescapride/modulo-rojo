@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<title>Fresca: Drag House</title>
+<meta name="description" content="Propuesta para Módulo Rojo. Prueba piloto: viernes 8 de enero de 2027, desde las 21 h.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Fresca: Drag House">
+<meta property="og:description" content="Propuesta para Módulo Rojo. Viernes 8 de enero de 2027, desde las 21 h.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/files/archivo-latin-wdth-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--lila:#c9a6ff;--claro:#f1e7ff;--ciruela:#2c0b47;--rojo:#d9172b;--luz:#ffe6bd;--h:72px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--h);overflow-x:clip}body{margin:0}
+body{background:var(--ciruela);color:var(--ciruela);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,"Arial Black",sans-serif;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;word-spacing:.1em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(25px,3.1vw,42px)}
+p{margin:0;max-width:62ch}
+#pista{padding-top:var(--h)}
+section{position:sticky;top:var(--h);min-height:calc(100svh - var(--h));display:flex;padding:36px max(5vw,20px);overflow:clip;border-radius:28px 28px 0 0}
+.in{width:100%;max-width:1240px;margin:auto;display:grid;gap:clamp(20px,3vw,40px)}
+.dos{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(24px,5vw,72px)}
+.osc{background:var(--ciruela);color:#fff}.lil{background:var(--lila)}.cla{background:var(--claro)}.roj{background:var(--rojo);color:#fff}
+.gr{font-size:clamp(17px,1.5vw,20px)}
+.nota{font-size:14px}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}section{padding-block:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#prog{position:fixed;inset:0 0 auto;height:var(--h);z-index:20;background:var(--ciruela);color:#fff;padding:10px max(5vw,20px) 0}
+#prog .nom{display:flex;gap:12px;justify-content:space-between;font-size:15px;font-weight:700;line-height:20px}
+#prog output{font-variant-numeric:tabular-nums}
+#tramos{position:relative;display:flex;margin-inline:-2px}
+#tramos button{flex:1;height:38px;padding:0 2px;border:0;background:none;cursor:pointer}
+#tramos button i{display:block;height:8px;border-radius:4px;background:#ffffff38;overflow:hidden;transition:background .15s}
+#tramos button:hover i{background:#ffffff66}
+#tramos button i::after{content:"";display:block;height:100%;background:var(--rojo);filter:brightness(1.25);transform:scaleX(var(--f,0));transform-origin:0 50%}
+#prog :focus-visible{outline-color:#fff;outline-offset:-4px}
+#bola{position:absolute;top:19px;left:0;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none}
+@media(max-width:760px){section{border-radius:20px 20px 0 0}}
+</style>
+<nav id="prog" aria-label="Progreso de la propuesta"><div class="nom"><span id="nom">Inicio</span><output id="pct">0%</output></div>
+<div id="tramos"><svg id="bola" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#c9a6ff" stroke="#fff" stroke-width="2"/><path d="M3 9H23M2 14H24M5 19H21M13 2V24M7 4Q3 13 7 22M19 4Q23 13 19 22" stroke="#2c0b47" stroke-width="1.3" fill="none"/></svg></div></nav>
+<main id="pista">
+
+<style>
+#tapa{overflow:hidden;padding-block:0;border-radius:0;height:calc(100svh - var(--h))}
+#tapa .in{height:100%;max-width:1360px;margin:0 auto}
+#tapa h1{font-size:clamp(46px,7vw,104px);line-height:.9;letter-spacing:-.035em}
+#tapa .txt{display:grid;gap:22px;z-index:1}
+#tapa .dato{font-size:clamp(18px,1.8vw,24px);font-weight:600;line-height:1.35}
+#casa{align-self:end;width:100%;max-height:92%;display:block;overflow:visible}
+.v{animation:luz 7s steps(1) infinite}.v:nth-of-type(2n){animation-delay:-2.6s}.v:nth-of-type(3n){animation-delay:-4.4s}
+@keyframes luz{0%,100%{fill:var(--luz)}42%{fill:#ffb8c4}58%{fill:var(--luz)}80%{fill:#e6d2ff}}
+.foco{transform-box:fill-box;transform-origin:50% 100%;animation:foco 6s ease-in-out infinite alternate}.foco.b{animation-delay:-3s;animation-direction:alternate-reverse}
+@keyframes foco{from{transform:rotate(-24deg)}to{transform:rotate(20deg)}}
+.habla{transform-box:fill-box;transform-origin:50% 30%;animation:habla .5s ease-in-out infinite alternate}@keyframes habla{from{transform:scaleY(.8)}to{transform:scaleY(1.12)}}
+.mece{transform-box:fill-box;transform-origin:50% 100%;animation:mece 1.6s ease-in-out infinite alternate}@keyframes mece{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.gira{animation:gira 2.4s linear infinite}@keyframes gira{to{transform:translateX(15px)}}
+.foc{animation:foc 1.2s steps(1) infinite}.foc:nth-child(3n+2){animation-delay:-.4s}.foc:nth-child(3n){animation-delay:-.8s}@keyframes foc{0%{fill:#fff}33%{fill:#ff8d97}}
+.tel{animation:tel 4s ease-in-out infinite alternate}.tel.d{animation-name:tel2}@keyframes tel{to{transform:translateX(-9px)}}@keyframes tel2{to{transform:translateX(9px)}}
+@media(max-width:760px){#tapa .in{grid-template-rows:auto minmax(0,1fr);gap:10px;padding-top:32px}#casa{height:100%;max-height:none}#tapa .txt{gap:12px}}
+</style>
+<section id="tapa" class="lil" data-n="Inicio"><div class="in dos">
+<div class="txt"><h1>Fresca: Drag House</h1>
+<p class="dato">Una propuesta para Módulo Rojo.<br>Prueba piloto: viernes 8 de enero de 2027, desde&nbsp;las&nbsp;21&nbsp;h.</p></div>
+<svg id="casa" viewBox="0 0 640 660" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Casa iluminada con un show drag en cada ventana">
+<g fill="#fff" opacity=".42"><path class="foco" d="M150 210L70-160H220Z"/><path class="foco b" d="M490 210L420-160H570Z"/></g>
+<path d="M36 218L320 40 604 218Z" fill="#d9172b"/><path d="M320 40L604 218H470Z" fill="#a80f20"/>
+<rect x="66" y="218" width="508" height="442" fill="#2c0b47"/><rect x="486" y="218" width="88" height="442" fill="#1f0634"/>
+<circle cx="320" cy="146" r="40" fill="#2c0b47"/><path d="M320 169c-34-22-24-42-10-42 6 0 10 6 10 9 0-3 4-9 10-9 14 0 24 20-10 42z" fill="#ff8d97"/>
+<g id="focos"></g>
+<g id="vent"></g>
+<path d="M240 660V470a80 80 0 01160 0V660Z" fill="#ffe6bd"/>
+<g class="mece"><path d="M320 442c-46 0-58 34-50 62-16 26-2 56 22 56h56c24 0 38-30 22-56 8-28-4-62-50-62z" fill="#7a35c9"/><path d="M262 690c0-82 22-104 58-104s58 22 58 104z" fill="#d9172b"/><rect x="308" y="556" width="24" height="42" fill="#c98f74"/><ellipse cx="320" cy="532" rx="29" ry="36" fill="#e0a88b"/><path d="M299 526q8-9 16 0M325 526q8-9 16 0" stroke="#2c0b47" stroke-width="4" fill="none" stroke-linecap="round"/><path class="habla" d="M307 549q6-6 13-2 7-4 13 2-13 14-26 0z" fill="#d9172b"/><circle cx="289" cy="549" r="5" fill="#fff"/><circle cx="351" cy="549" r="5" fill="#fff"/></g>
+<path class="tel" d="M240 660V470a80 80 0 0134-65c4 90-2 180-12 255z" fill="#d9172b"/><path class="tel d" d="M400 660V470a80 80 0 00-34-65c-4 90 2 180 12 255z" fill="#a80f20"/>
+</svg></div></section>
+
+<style>
+#concepto ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+#concepto li{padding:18px 0;border-top:1px solid #ffffff40}
+#concepto li b{display:block;font:900 clamp(20px,1.9vw,26px)/1.15 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;color:var(--lila);margin-bottom:4px}
+#concepto .izq{display:grid;gap:22px}
+</style>
+<section id="concepto" class="osc" data-n="El concepto"><div class="in dos">
+<div class="izq"><h2>Una varieté drag que empieza temprano y termina bailando</h2>
+<p class="gr">Drag House es un plan distinto a la fiesta. La gente llega a las 21, se sienta a cenar, pide un trago y mira un show en vivo con números cortos: lipsync, humor y juegos con el público. Cerca de la 1, la misma sala se convierte en pista y la noche sigue hasta donde dé.</p>
+<p class="gr">Quienes participan de los juegos entran en el sorteo de botellas de champagne, un atractivo que ya está instalado en Fresca Bar.</p></div>
+<ul><li><b>La Gorda Fran</b>Conduce la noche. Actriz transformista y host de Fresca, con más de 15 años de trayectoria y temporadas en Carlos Paz y Mar del Plata.</li>
+<li><b>Marian Grey</b>Drag humorista. Suma los números de comedia y el ida y vuelta con las mesas.</li>
+<li><b>2 DJs</b>Toman la noche cuando arranca el baile, con sets de 2:30 a 3 horas cada uno. Antes, durante la cena y el bar, suena un set armado de antemano desde una computadora.</li></ul>
+</div></section>
+
+<style>
+#noche .eje{position:relative;height:34px;font-weight:700;font-size:20px}
+#noche .eje span{position:absolute;white-space:nowrap}
+#noche .gan{position:relative;display:grid;gap:12px;padding-top:12px}#noche .gan::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--ciruela)}
+#noche .fil{position:relative;display:flex;gap:6px}
+#noche .fil div{padding:14px 16px;border-radius:6px;line-height:1.3;font-size:16px}
+#noche .fil b{display:block;font-size:clamp(18px,1.9vw,25px);line-height:1.15}
+#noche .abajo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,56px)}#noche h3{font-size:20px;line-height:1.2;margin:0 0 6px}@media(max-width:760px){#noche .abajo{grid-template-columns:minmax(0,1fr)}}
+#noche .a{background:var(--ciruela);color:#fff}#noche .b{background:var(--rojo);color:#fff}#noche .c{background:#fff}
+#noche .bola{position:absolute;top:1px;left:0;z-index:2}
+#noche .bola::before{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:var(--rojo);left:-9px;top:-9px}
+@media(max-width:760px){#noche .fil div{padding:10px;font-size:14px}#noche .fil b{font-size:17px}#noche .eje{font-size:16px}}
+</style>
+<section id="noche" class="lil" data-n="La noche"><div class="in">
+<h2>Entrada gratis hasta las 00 para llenar la sala desde temprano</h2>
+<div><div class="eje"><span style="left:0">21 h</span><span style="left:37.5%">00 h</span><span style="left:50%">01 h aprox.</span></div>
+<div class="gan"><i class="bola" aria-hidden="true"></i>
+<div class="fil"><div class="a" style="flex:50"><b>Cena, bar y varieté drag</b>Música: set armado de antemano, sin DJ</div><div class="a" style="flex:50"><b>Baile</b>Con 2 DJs, sets de 2:30 a 3 h cada uno, hasta donde dé</div></div>
+<div class="fil"><div class="c" style="flex:37.5"><b>Entrada gratis</b>De 21 a 00 h</div><div class="b" style="flex:62.5"><b>$20.000 en puerta</b>Desde las 00 h</div></div>
+<div class="fil"><div class="c" style="flex:1"><b>Anticipada: $15.000</b>Asegura el lugar, permite entrar a cualquier hora y ahorra $5.000</div></div>
+</div></div>
+<div class="abajo"><div><h3>Sala con gente desde temprano</h3><p>La franja gratuita adelanta el horario de llegada: la cocina y la barra empiezan a vender a las 21, mientras corre el show. La anticipada da una base de ingresos antes de abrir la puerta.</p></div><div><h3>Promos para cumpleaños, festejos y despedidas</h3><p>Beneficios para quienes reservan en grupo. Cada festejo trae su propia mesa de invitados y asegura una base de público antes de abrir.</p></div></div>
+</div></section>
+
+<style>
+#costos table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#costos th,#costos td{text-align:right;padding:11px 0 11px 12px;border-bottom:1px solid #2c0b4733;vertical-align:top}
+#costos th:first-child,#costos td:first-child{text-align:left;padding-left:0}
+#costos th{font-size:15px}#costos td{font-weight:600}#costos small{display:block;font-weight:400;font-size:14px}
+#costos tfoot td{font-size:clamp(19px,2vw,27px);font-weight:800;border:0;padding-top:16px}
+#costos .in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px)}
+#costos .izq{display:grid;gap:20px}#costos h2{font-size:clamp(24px,2.7vw,36px)}
+#costos .lado{display:grid;gap:14px}#costos .ped{background:var(--lila);padding:clamp(20px,2.4vw,32px);border-radius:8px;display:grid;gap:6px}#costos h3{font-size:19px;line-height:1.2;margin:0}#costos dl{margin:4px 0;display:grid;gap:2px}#costos dt{font-size:15px}#costos dd{margin:0 0 6px;font-weight:700;font-size:18px;line-height:1.3}
+#costos .eq{background:var(--rojo);color:#fff;padding:clamp(22px,3vw,40px);border-radius:8px;display:grid;gap:10px}
+#costos .eq b{font:900 clamp(56px,6.4vw,88px)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+@media(max-width:760px){#costos .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="costos" class="cla" data-n="Producción"><div class="in">
+<div class="izq"><h2>La producción de Fresca cuesta $770.000</h2>
+<table><thead><tr><th>Concepto</th><th>Costo</th></tr></thead><tbody>
+<tr><td>La Gorda Fran<small>$100.000 + $50.000 de viático desde San Miguel</small></td><td>$150.000</td></tr>
+<tr><td>Marian Grey</td><td>$100.000</td></tr>
+<tr><td>2 DJs<small>Sets de 2:30 a 3 h cada uno</small></td><td>$340.000</td></tr>
+<tr><td>Cajero</td><td>$60.000</td></tr>
+<tr><td>Fotógrafo<small>Material de la noche para difundir y vender el producto</small></td><td>$120.000</td></tr>
+</tbody><tfoot><tr><td>Total</td><td>$770.000</td></tr></tfoot></table></div>
+<div class="lado"><div class="eq"><b>52</b><p class="gr">anticipadas de $15.000 equivalen a toda la producción de Fresca.</p></div>
+<div class="ped"><h3>Lo que Fresca pide a la sala</h3><dl><dt>Para regalar al público</dt><dd>2 botellas de champagne, el más barato de la carta</dd><dt>Para el staff</dt><dd>4 pizzas, 2 botellas de alcohol y 2 de gaseosa</dd></dl><p>Lo del staff reemplaza a los tragos y le sale más barato a Módulo Rojo.</p></div></div>
+</div></section>
+
+<style>
+#reparto ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#reparto li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,3vw,40px);align-items:center}
+#reparto .t b{display:block;font-size:clamp(18px,1.7vw,22px);line-height:1.2}
+#reparto .t{line-height:1.35}
+#reparto .bar{height:clamp(46px,8.4vh,74px);display:flex;gap:4px}
+#reparto .bar i{border-radius:5px;transform-origin:0 50%}
+#reparto .q{background:repeating-linear-gradient(135deg,#ffffff55 0 6px,#ffffff22 6px 12px)}
+#reparto .m,#reparto .f{display:grid;place-content:center;font:700 clamp(15px,1.7vw,21px)/1.15 Archivo,sans-serif;text-align:center}
+@media(max-width:760px){#reparto li{grid-template-columns:minmax(0,1fr);gap:6px}#reparto .bar{height:38px}#reparto li:last-child .bar{height:58px}}
+</style>
+<section id="reparto" class="osc" data-n="El reparto"><div class="in">
+<h2>Primero se cubren los gastos de los dos, después 50 y 50</h2>
+<ol id="pasos"></ol>
+<p class="nota">Las barras muestran el orden del reparto. No representan montos.</p>
+</div></section>
+
+<style>
+#simulador .in{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
+#simulador .con{display:grid;gap:18px}#simulador .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}#simulador .piso{border-top:2px solid var(--ciruela);padding-top:14px}#simulador h2{font-size:clamp(24px,2.7vw,36px)}
+#simulador label{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-weight:600;font-size:16px}
+#simulador output{font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#2c0b4755}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#2c0b4755}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--rojo);border:3px solid #fff}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--rojo);border:3px solid #fff}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}#pista:focus-visible{outline:0}
+#simulador label input[type=range]{grid-column:1/-1}
+#simulador .res{background:var(--ciruela);color:#fff;border-radius:10px;padding:clamp(20px,2.8vw,38px);display:grid;gap:18px}
+#simulador .gana{font:900 clamp(32px,4.2vw,56px)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+#apila{display:flex;height:52px;gap:3px;border-radius:6px;overflow:hidden}#apila i{transition:flex-grow .35s}
+#simulador dl{margin:0;display:grid;gap:8px}#simulador dl div{display:flex;gap:10px;align-items:baseline}#simulador dd{flex:none;margin:0 0 0 auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}#simulador dl i{width:13px;height:13px;border-radius:3px;flex:none;align-self:center}
+@media(max-width:760px){#simulador .in{grid-template-columns:minmax(0,1fr)}#simulador .res{order:0}#simulador .con{gap:14px}#simulador .ctl{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section id="simulador" class="lil" data-n="Simulador"><div class="in">
+<div class="con"><h2>Con 80 personas, la noche ya deja ganancia</h2>
+<p>Proyección con 80 anticipadas de $15.000 y un mínimo de 2 tragos por persona, a $14.000 promedio. <span class="pan">Mové los controles para probar otros números.</span></p>
+<div class="ctl"><label for="per">Personas<output id="o-per"></output><input type="range" id="per" min="0" max="300" step="5" value="80"></label>
+<label for="ent">Entradas pagas<output id="o-ent"></output><input type="range" id="ent" min="0" max="80" step="5" value="80"></label>
+<label for="tra">Tragos por persona<output id="o-tra"></output><input type="range" id="tra" min="0" max="6" step="0.5" value="2"></label>
+<label for="pre">Precio de la entrada<output id="o-pre"></output><input type="range" id="pre" min="15000" max="20000" step="500" value="15000"></label>
+<label for="ptr">Precio del trago<output id="o-ptr"></output><input type="range" id="ptr" min="8000" max="20000" step="500" value="14000"></label>
+<label for="fij">Gastos del lugar<output id="o-fij"></output><input type="range" id="fij" min="0" max="2000000" step="25000" value="500000"></label>
+</div>
+<p class="piso"><b>Con ese mismo consumo, si las 80 entran gratis antes de las 00,</b> la barra sola cubre todos los gastos y quedan $149.000 para cada uno.</p></div>
+<div class="res" aria-live="polite"><div><p id="r-t" class="gr"></p><div class="gana" id="r-g"></div></div><div id="apila" aria-hidden="true"></div><dl id="r-d"></dl></div>
+</div></section>
+
+<style>
+#fresca .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);background:var(--rojo);color:#fff;border-radius:10px;padding:clamp(22px,3vw,40px)}
+#fresca .nums b{display:block;font:900 clamp(26px,3.1vw,44px)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;margin-bottom:8px}
+#fresca .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+#fresca h3{font-size:22px;margin:0 0 8px}#fresca ul{margin:0;padding-left:20px;display:grid;gap:7px}
+@media(max-width:760px){#fresca .nums{grid-template-columns:repeat(2,minmax(0,1fr))}#fresca .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="fresca" class="cla" data-n="Por qué juntos"><div class="in">
+<h2>Módulo Rojo pone la casa, Fresca trae el show y su público</h2>
+<div class="nums"><div><b>300</b>personas en Fresca Bar, San Miguel, con un formato de solo 21 a 2 h</div><div><b>15.000</b>personas por año desde 2022, en 25 eventos anuales</div><div><b>39.500</b>seguidores en Instagram</div><div><b>+800</b>personas en Mega Batalla Drag, Teatro Broadway, noviembre de 2026</div></div>
+<div class="cols"><div><h3>Qué gana Módulo Rojo</h3><ul><li>Sus gastos fijos y el costo de la bebida se cubren antes de repartir</li><li>Consumo en cocina y barra desde las 21</li><li>La mitad de la ganancia de entradas y barra</li></ul></div>
+<div><h3>Qué aporta Fresca</h3><ul><li>Elenco, 2 DJs, cajero y producción de la noche</li><li>Juegos y sorteo de botellas, ya probados en Fresca Bar</li><li>Promos para grupos y difusión en las redes de Fresca</li><li>Fotos profesionales de la noche</li></ul></div></div>
+</div></section>
+
+<style>
+#cierre .izq{display:grid;gap:20px}
+#cierre ul{margin:0;padding-left:20px;display:grid;gap:8px}
+#cierre .tar{background:var(--claro);color:var(--ciruela);border-radius:10px;padding:clamp(24px,3.4vw,48px);display:grid;gap:16px;position:relative;overflow:hidden}
+#cierre .tar b.n{font:900 clamp(27px,3vw,42px)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+#cierre .tar a{color:inherit;font-weight:700;font-size:clamp(18px,1.7vw,22px);text-underline-offset:4px;display:block;padding:5px 0}
+#cierre .tar small{font-size:15px;display:block}
+</style>
+<section id="cierre" class="roj" data-n="Contacto"><div class="in dos">
+<div class="izq"><h2>Probemos el viernes 8 de enero</h2>
+<p class="gr">El piloto sirve para medir público, barra y horarios con números reales. Si funciona para los dos, el objetivo es instalar Drag House en Módulo Rojo.</p>
+<div><p class="gr"><b>Para cerrar la fecha, falta definir juntos:</b></p>
+<ul class="gr"><li>Gastos fijos de Módulo Rojo, estimados en $500.000 aprox.</li><li><b>Disposición del patio.</b> Nos gustaría montar una mini tarima con mesitas para que se vea más vistoso desde afuera, y después llenar adentro. Es charlable.</li><li>Capacidad y cantidad de mesas, con la posibilidad de agregar más según la demanda</li><li>Menú de la noche y cómo se maneja la venta de cocina</li><li>Promos para cumpleaños, festejos y despedidas</li></ul></div></div>
+<div class="tar"><div><b class="n">Gisel Adam</b><p class="gr">Productora de Fresca</p></div>
+<div><small>WhatsApp</small><a href="https://wa.me/5491125233730">11 2523-3730</a></div>
+<div><small>Mail</small><a href="mailto:fresca.pride@gmail.com">fresca.pride@gmail.com</a></div>
+<div><small>Instagram</small><a href="https://www.instagram.com/fresca.pride/">@fresca.pride</a></div></div>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),R='#d9172b',C='#2c0b47';
+// Casa
+$('focos').innerHTML=Array.from({length:17},(_,i)=>`<circle class="foc" cx="${80+i*30}" cy="218" r="7" fill="#fff"/>`).join('');
+const dib=[
+`<g class="habla"><path d="M15 62C28 44 42 40 55 50 68 40 82 44 95 62 82 59 68 61 55 63 42 61 28 59 15 62Z" fill="${R}"/><path d="M15 63C30 94 80 94 95 63 82 70 68 73 55 73 42 73 28 70 15 63Z" fill="${R}"/></g>`,
+`<path d="M55 0V34" stroke="${C}" stroke-width="3"/><clipPath id="cb"><circle cx="55" cy="66" r="33"/></clipPath><circle cx="55" cy="66" r="33" fill="#9a5cf0"/><g clip-path="url(#cb)"><g class="gira" stroke="#fff" stroke-width="2.5">${[0,1,2,3,4,5].map(i=>`<path d="M${7+i*15} 30V102"/>`).join('')}</g><path d="M20 48H90M20 60H90M20 72H90M20 84H90" stroke="#fff" stroke-width="2.5"/></g>`,
+`<g class="mece"><g transform="rotate(28 55 65)"><path d="M46 52H64L60 112H50Z" fill="${C}"/><circle cx="55" cy="38" r="19" fill="${R}"/><path d="M36 46H74" stroke="${C}" stroke-width="6"/></g></g>`,
+`<path d="M20 40C30 44 36 52 46 62 58 74 72 82 92 84 100 85 102 94 96 96H70C56 96 48 84 36 74 32 71 29 74 28 82L26 98H21L19 70C17 58 16 48 20 40Z" fill="${R}"/>`,
+`<path d="M20 36H90L55 74Z" fill="#9a5cf0"/><path d="M55 72V104M36 105H74" stroke="${C}" stroke-width="5" stroke-linecap="round"/><path d="M50 58L80 22" stroke="${C}" stroke-width="3"/><circle cx="58" cy="49" r="7" fill="${R}"/>`];
+$('vent').innerHTML=[[100,250],[265,250],[430,250],[100,430],[430,430]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path class="v" style="animation-delay:-${i*1.7}s" d="M0 125V45a55 45 0 01110 0V125Z" fill="#ffe6bd"/>${dib[i]}<path d="M-6 125H116" stroke="#d9172b" stroke-width="8"/></g>`).join('');
+// Reparto
+const pasos=[['Entradas + barra','Todo lo que entra en la noche',[[100,'#c9a6ff']]],
+['Menos el 30% de la barra','Queda para Módulo Rojo como costo de la bebida',[[84,'#c9a6ff'],[16,0]]],
+['Menos los gastos fijos de Módulo Rojo','$500.000 aprox., a confirmar por el lugar',[[70,'#c9a6ff'],[14,0],[16,-1]]],
+['Menos la producción de Fresca','$770.000',[[50,'#c9a6ff'],[20,0],[30,-1]]],
+['La ganancia se divide en partes iguales','Incluye entradas y barra',[[25,'#ffe6bd','Módulo Rojo<br>50%','m'],[25,'#ff8d97','Fresca<br>50%','f'],[50,-1]]]];
+$('pasos').innerHTML=pasos.map(([a,b,s],k)=>`<li><div class="t"><b>${a}</b>${b}</div><div class="bar" style="--k:${k}">${s.map(([w,c,t,q])=>`<i class="${c===0?'q':q||''}" style="flex:${w};font-style:normal;${c&&c!==-1?`background:${c};color:#2c0b47`:''}${c===-1?';visibility:hidden':''}">${t||''}</i>`).join('')}</div></li>`).join('');
+// Simulador
+const p=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+$)/g,'.');
+const sim=()=>{
+ const n=+$('per').value;$('ent').max=n;const e=+$('ent').value,pr=+$('pre').value,t=+$('tra').value,pt=+$('ptr').value,b=n*t*pt,f=+$('fij').value,fr=770000;
+ $('o-ent').textContent=e;$('o-pre').textContent=p(pr);$('o-per').textContent=n;$('o-tra').textContent=String(t).replace('.',',');$('o-ptr').textContent=p(pt);$('o-fij').textContent=p(f);
+ const tot=e*pr+b,beb=Math.round(b*.3),g=tot-beb-f-fr,ok=g>=0;
+ $('r-t').textContent=ok?'Ganancia para cada uno':'Falta para cubrir los gastos';$('r-g').textContent=p(ok?g/2:-g);
+ const d=[['Costo de bebida (30% de la barra)',beb,'#9a5cf0'],['Gastos fijos de Módulo Rojo',f,'#c9a6ff'],['Producción de Fresca',fr,'#fff'],['Ganancia de Módulo Rojo',ok?g/2:0,'#ffe6bd'],['Ganancia de Fresca',ok?g/2:0,'#ff8d97']];
+ $('apila').innerHTML=='' && ($('apila').innerHTML=d.map(x=>`<i style="background:${x[2]};flex:0 1 0px"></i>`).join(''));
+ d.forEach((x,i)=>$('apila').children[i].style.flexGrow=x[1]/1e4);
+ $('r-d').innerHTML=`<div><dt>Entradas</dt><dd>${p(e*pr)}</dd></div><div><dt>Barra</dt><dd>${p(b)}</dd></div>`+d.map(x=>`<div><i style="background:${x[2]}"></i><dt>${x[0]}</dt><dd>${p(x[1])}</dd></div>`).join('');
+};
+['per','ent','tra','pre','ptr','fij'].forEach(i=>$(i).addEventListener('input',sim));sim();
+// Progreso
+const S=[...document.querySelectorAll('section')],T=$('tramos'),lim=x=>Math.max(0,Math.min(1,x)),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+T.insertAdjacentHTML('afterbegin',S.map(s=>`<button type="button" aria-label="Ir a ${s.dataset.n}"><i></i></button>`).join(''));
+const B=[...T.querySelectorAll('button')];let H=72,alto=1,ini=[],fin=[],pend=false,act=-1;
+// Cada sección se apila sobre la anterior; las más altas que la pantalla se leen completas antes de quedar fijas
+let pinta=()=>{};const mide=()=>{H=$('prog').offsetHeight;alto=innerHeight-H;let y=0;S.forEach((s,i)=>{const h=s.offsetHeight;s.style.top=Math.min(H,innerHeight-h)+'px';ini[i]=y;fin[i]=Math.max(y,y+h-alto);y+=h});pinta()};
+B.forEach((b,i)=>b.onclick=()=>scrollTo({top:ini[i],behavior:quieto?'auto':'smooth'}));
+const mov=[],pone=(q,fn)=>document.querySelectorAll(q).forEach((e,k)=>mov.push({e,k,s:S.indexOf(e.closest('section')),fn}));
+const dx=d=>Object.assign((e,v)=>e.style.transform=v<1?`translateX(${(1-v)*d}px)`:'',{dx:1});
+pone('#concepto li',dx(140));pone('#noche .fil:nth-child(even)',dx(-160));pone('#noche .fil:nth-child(odd)',dx(160));pone('#costos tbody tr',dx(-90));pone('#costos .lado>div',dx(160));pone('#fresca li',dx(60));
+pone('#reparto .bar',(e,v)=>e.style.clipPath=v<1?`inset(0 ${(1-v)*100}% 0 0)`:'');
+pone('#fresca .nums b,#costos .eq b',(e,v)=>{const t=e.dataset.t??=e.textContent,n=+t.replace(/\D/g,'');e.textContent=v<1?t[0].replace(/\d/,'')+Math.round(n*v).toString().replace(/\B(?=(\d{3})+$)/g,'.'):t});
+pinta=()=>{pend=false;const y=scrollY,N=S.length;
+ const f=S.map((s,i)=>i?lim((y-fin[i-1])/Math.max(1,fin[i]-fin[i-1])):1),x=f.reduce((a,b)=>a+b,0);
+ B.forEach((b,i)=>b.style.setProperty('--f',f[i]));$('bola').style.left=x/N*100+'%';if(!quieto)$('bola').style.transform=`rotate(${x*180}deg)`;
+ $('pct').textContent=Math.round((x-1)/(N-1)*100)+'%';
+ let c=0;S.forEach((s,i)=>{if(y>=ini[i]-alto*.5)c=i});if(c!==act){act=c;$('nom').textContent=S[c].dataset.n;B.forEach((b,i)=>i===c?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))}
+ document.querySelector('.bola').style.left=lim((y-ini[2]+alto*.6)/(alto*1.1))*100+'%';
+ if(quieto)return;
+ S.forEach((s,i)=>{const t=i<N-1?lim((y-fin[i])/alto):0;s.firstElementChild.style.transform=t?`translateY(${-t*70}px) scale(${1-t*.06})`:''});
+ mov.forEach(({e,k,s,fn})=>{const alta=S[s].offsetHeight>alto+2,q=lim((y-ini[s]+alto)/alto);fn(e,alta?(fn.dx?lim(.75+(innerHeight-e.getBoundingClientRect().top)/(innerHeight*.4)):1):lim((q-.35-Math.min(k,5)*.04)/.42))})};
+addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(pinta)}},{passive:true});
+const ro=new ResizeObserver(mide);S.forEach(s=>ro.observe(s));addEventListener('resize',mide);mide();
+}
+</script>
+</body></html>
